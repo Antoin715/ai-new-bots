@@ -9,7 +9,7 @@ BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
-TEXT_MODEL = "gemini-2.5-flash"
+TEXT_MODEL = "gemini-3.5-flash-lite"
 IMAGE_MODEL = "imagen-3.0-generate-002"
 
 CAPTION_LIMIT = 1024
