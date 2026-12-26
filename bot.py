@@ -40,16 +40,16 @@ def generate_news_and_prompt(client: genai.Client) -> tuple[str, str]:
 
 
 def generate_cover_image(client: genai.Client, image_prompt: str, output_path: str) -> str:
-    result = client.models.generate_images(
-        model=IMAGE_MODEL,
-        prompt=image_prompt,
-        config=types.GenerateImagesConfig(
-            number_of_images=1,
-            output_mime_type="image/jpeg",
-            aspect_ratio="16:9",
-        ),
-    )
-    image_bytes = result.generated_images[0].image.image_bytes
+    try:
+        image = Image.new("RGB", (1280, 720), color=(18, 28, 48))
+        draw = ImageDraw.Draw(image)
+        draw.rectangle([36, 36, 1244, 684], outline=(80, 170, 255), width=4)
+        draw.text((80, 90), "Daily AI News Digest", fill=(255, 255, 255))
+        draw.text((80, 170), image_prompt[:100], fill=(195, 220, 255))
+        image.save(output_path, format="JPEG", quality=90)
+        return output_path
+    except Exception:
+        return ""
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
     image.save(output_path, format="JPEG", quality=90)
     return output_path
