@@ -5,7 +5,7 @@ from google import genai
 from google.genai import types
 from PIL import Image
 
-BOT_TOKEN = os.environ["9027629702:AAF_-AEA_rwRGuMcHcI0XOM7rI0GHVyggwI"]
+BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
 
